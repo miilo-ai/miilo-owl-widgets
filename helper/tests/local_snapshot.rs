@@ -16,7 +16,14 @@ fn private(path: &std::path::Path, value: &Value) {
 fn standalone_cache_connects_without_http_preserves_remote_and_fails_stale() {
     use sha2::{Digest, Sha256};
     for kind in [
-        "codex", "cursor", "claude", "opencode", "devin", "grok", "hermes",
+        "codex",
+        "cursor",
+        "claude",
+        "opencode",
+        "devin",
+        "grok",
+        "hermes",
+        "antigravity",
     ] {
         let temp = tempfile::tempdir().unwrap();
         let store = store(temp.path(), vec![endpoint()]);
