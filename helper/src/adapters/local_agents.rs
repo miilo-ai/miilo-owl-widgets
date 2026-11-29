@@ -15,6 +15,7 @@ pub fn detect(home: &Path, search_path: &[PathBuf]) -> Value {
         ("opencode","OpenCode",vec![home.join(".config/opencode"),home.join(".local/share/opencode")],true),
         ("grok","Grok CLI",vec![home.join(".grok")],true),
         ("hermes","Hermes",vec![home.join(".hermes")],true),
+        ("antigravity","Antigravity",vec![home.join(".gemini/antigravity-cli"),home.join(".gemini/antigravity"),home.join(".gemini/antigravity-ide")],true),
     ].into_iter().map(|(id,name,mut paths,supported)|{
         if id=="codex" && let Some(path)=std::env::var_os("CODEX_HOME") {paths.push(path.into());}
         if id=="cursor" && let Some(path)=std::env::var_os("MIILO_CURSOR_PROJECTS") {paths.push(path.into());}
@@ -22,8 +23,13 @@ pub fn detect(home: &Path, search_path: &[PathBuf]) -> Value {
         if id=="grok" && let Some(path)=std::env::var_os("GROK_HOME") {paths.push(path.into());}
         if id=="hermes" && let Some(path)=std::env::var_os("HERMES_HOME") {paths.push(path.into());}
         if matches!(id,"opencode"|"devin") && let Some(data)=std::env::var_os("XDG_DATA_HOME") {paths.push(PathBuf::from(data).join(if id=="opencode"{"opencode"}else{"devin/cli"}));}
+        if id=="antigravity" {
+            if let Some(path)=std::env::var_os("MIILO_ANTIGRAVITY_HOME") {paths.push(path.into());}
+            if let Some(extra)=std::env::var_os("MIILO_ANTIGRAVITY_EXTRA_HOMES") {paths.extend(std::env::split_paths(&extra).filter(|p|p.is_absolute()));}
+        }
         let folders:Vec<_>=paths.into_iter().filter(|path|path.is_dir()).collect();
-        let executable=search_path.iter().any(|directory| fs::metadata(directory.join(if id=="claude"{"claude"}else{id})).is_ok_and(|metadata|metadata.is_file() && metadata.permissions().mode()&0o111!=0));
+        let commands:&[&str]=if id=="antigravity" { &["agy","antigravity"] } else { &[id] };
+        let executable=search_path.iter().any(|directory|commands.iter().any(|command|fs::metadata(directory.join(command)).is_ok_and(|metadata|metadata.is_file() && metadata.permissions().mode()&0o111!=0)));
         json!({"id":id,"name":name,"found":executable||!folders.is_empty(),"commandFound":executable,"configFound":!folders.is_empty(),"locations":folders,"observationSupported":supported})
     }).collect::<Vec<_>>();
     json!({"agents":agents,"metadataOnly":true})

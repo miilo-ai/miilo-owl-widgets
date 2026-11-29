@@ -82,7 +82,14 @@ pub(super) fn connect(store: &Store, http: &dyn Transport, local: &Value) -> Res
             .filter(|k| {
                 matches!(
                     *k,
-                    "codex" | "cursor" | "claude" | "opencode" | "devin" | "grok" | "hermes"
+                    "codex"
+                        | "cursor"
+                        | "claude"
+                        | "opencode"
+                        | "devin"
+                        | "grok"
+                        | "hermes"
+                        | "antigravity"
                 )
             })
             .ok_or("Unsupported local agent")?;
