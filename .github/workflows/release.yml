@@ -97,6 +97,9 @@ jobs:
       if: steps.sdk.outputs.ready == 'true'
     - run: make package
       if: steps.sdk.outputs.ready == 'true'
+    - name: Exercise mixed-provider registration from the extracted package
+      run: bash tools/test-local-import-archive.sh
+      if: steps.sdk.outputs.ready == 'true'
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
       with:
         name: miilo-owl-widgets-linux-${{ matrix.arch }}

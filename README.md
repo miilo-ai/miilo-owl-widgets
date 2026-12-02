@@ -273,11 +273,12 @@ Native integration rules: [Omarchy integration guide](docs/omarchy-integration-g
 
 ### Antigravity observation
 
-The development helper detects `agy`/`antigravity` executables and the documented
+Helper 1.7.3 detects `agy`/`antigravity` executables and the documented
 CLI/App/IDE store directories using metadata only. It accepts explicitly imported
 Antigravity snapshots through the existing read-only local connection, preserving
 remote endpoints and rejecting stale snapshots and control requests. No account
 files are read and no agent is launched. This requires the matching
-[CLI Antigravity adapter](https://github.com/miilo-ai/miilo-cli/pull/17); the
-already-published helper 1.7.2 and CLI 0.5.0 do not contain this new integration.
-Coordinate the next versioned helper/CLI release before advertising it in downloads.
+[CLI Antigravity adapter](https://github.com/miilo-ai/miilo-cli/releases/tag/v0.6.0).
+Use helper 1.7.3 and CLI 0.6.0; helper 1.7.2 and CLI 0.5.0 do not contain this
+integration. Native package qualification registers a mixed Codex/Antigravity
+selection using the extracted release executable before upload.
