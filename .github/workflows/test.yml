@@ -82,6 +82,7 @@ jobs:
       env:
         RESULT: ${{ needs.linux-build.result }}
 'on':
-- workflow_dispatch
-- push
-- pull_request
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+  pull_request: {}
